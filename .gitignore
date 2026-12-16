@@ -1,0 +1,17 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+runs/*
+!runs/*.json
+models/
+streams/
+.cache/
+*.pt
+*.onnx
+node_modules/
+web/dist/
+.install.log
+.cuda-pull.log
+runs*.log
+.playwright-mcp/
