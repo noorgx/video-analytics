@@ -1,0 +1,14 @@
+# Two demo cameras: MOT16 sequences looped and published over RTSP (stand-ins for IP cameras).
+rtsp: yes
+rtspAddress: :8554
+hls: no
+webrtc: no
+rtmp: no
+srt: no
+paths:
+  cam-04:
+    runOnInit: ffmpeg -re -stream_loop -1 -i /streams/cam-04.mp4 -c copy -f rtsp rtsp://localhost:8554/cam-04
+    runOnInitRestart: yes
+  cam-13:
+    runOnInit: ffmpeg -re -stream_loop -1 -i /streams/cam-13.mp4 -c copy -f rtsp rtsp://localhost:8554/cam-13
+    runOnInitRestart: yes

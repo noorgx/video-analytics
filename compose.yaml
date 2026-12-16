@@ -1,0 +1,30 @@
+name: video-analytics
+
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest-ffmpeg
+    volumes: [./mediamtx.yml:/mediamtx.yml:ro, ./streams:/streams:ro]
+    ports: ["127.0.0.1:8554:8554"]
+
+  infer:
+    image: video-infer
+    build: { context: ./infer }
+    environment:
+      MODEL: /models/yolo11s-coco.onnx
+      CLASS_MAP: "0:0,1:1,2:2,5:3,7:3"   # COCO person, bicycle, car, bus, truck -> person, bicycle, car, heavy
+      SESSIONS: "2"   # measured: 4 sessions contend for one GPU, same 148 frames/s, higher latency
+    volumes: [./models:/models:ro]
+    ports: ["127.0.0.1:8090:8090"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, device_ids: ["1"], capabilities: [gpu] }]
+    mem_limit: 3g
+
+  analytics:
+    build: .
+    # RTSP over TCP: UDP dropped packets and broke h264 frames.
+    environment: { INFER_URL: "http://infer:8090", CAMERAS: /app/cameras.json, OPENCV_FFMPEG_CAPTURE_OPTIONS: "rtsp_transport;tcp" }
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [infer, mediamtx]
+    mem_limit: 1g

@@ -1,0 +1,19 @@
+{
+  "cam-04": {
+    "url": "rtsp://mediamtx:8554/cam-04",
+    "title": "Square (fixed camera)",
+    "zones": {
+      "entrance": {"polygon": [[0.05, 0.55], [0.45, 0.55], [0.45, 0.98], [0.05, 0.98]], "max_people": 25, "dwell_alert_s": 20},
+      "fountain": {"polygon": [[0.55, 0.35], [0.95, 0.35], [0.95, 0.75], [0.55, 0.75]], "max_people": 15, "dwell_alert_s": 30}
+    },
+    "line": [[0.0, 0.5], [1.0, 0.5]]
+  },
+  "cam-13": {
+    "url": "rtsp://mediamtx:8554/cam-13",
+    "title": "Street (moving camera)",
+    "zones": {
+      "crossing": {"polygon": [[0.2, 0.55], [0.8, 0.55], [0.8, 0.95], [0.2, 0.95]], "max_people": 10, "dwell_alert_s": 15}
+    },
+    "line": [[0.5, 0.0], [0.5, 1.0]]
+  }
+}
