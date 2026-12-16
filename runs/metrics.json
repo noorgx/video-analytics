@@ -1,0 +1,49 @@
+{
+ "base_model": "yolo11s.pt",
+ "epochs": 40,
+ "pretrained": {
+  "all": {
+   "mAP50_95": 0.4929,
+   "mAP50": 0.7049
+  },
+  "person": {
+   "mAP50_95": 0.5786,
+   "mAP50": 0.7986
+  },
+  "bicycle": {
+   "mAP50_95": 0.3952,
+   "mAP50": 0.6347
+  },
+  "car": {
+   "mAP50_95": 0.447,
+   "mAP50": 0.6584
+  },
+  "heavy": {
+   "mAP50_95": 0.5508,
+   "mAP50": 0.7279
+  }
+ },
+ "fine_tuned": {
+  "all": {
+   "mAP50_95": 0.3041,
+   "mAP50": 0.4849
+  },
+  "person": {
+   "mAP50_95": 0.4554,
+   "mAP50": 0.7054
+  },
+  "bicycle": {
+   "mAP50_95": 0.1541,
+   "mAP50": 0.2878
+  },
+  "car": {
+   "mAP50_95": 0.299,
+   "mAP50": 0.4819
+  },
+  "heavy": {
+   "mAP50_95": 0.3081,
+   "mAP50": 0.4647
+  }
+ },
+ "weights": "E:\\UPWORK\\projects\\video-analytics\\runs\\street4\\weights\\best.pt"
+}

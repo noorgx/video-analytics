@@ -1,0 +1,18 @@
+[
+ {
+  "concurrency": 8,
+  "frames_per_s": 96.2,
+  "p50_ms": 49.6,
+  "p95_ms": 65.6,
+  "model_ms_p50": 20.8,
+  "streams_at_25fps": 3
+ },
+ {
+  "concurrency": 16,
+  "frames_per_s": 148.2,
+  "p50_ms": 106.3,
+  "p95_ms": 157.2,
+  "model_ms_p50": 26.3,
+  "streams_at_25fps": 5
+ }
+]
