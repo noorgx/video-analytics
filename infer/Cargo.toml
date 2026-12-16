@@ -1,0 +1,16 @@
+[package]
+name = "infer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ort = { version = "=2.0.0-rc.15", features = ["cuda"] }
+ndarray = "0.17"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = "0.3"

@@ -1,0 +1,8 @@
+# Local shortcut: package the binary and ONNX Runtime libraries built in the Ubuntu 24.04 cache container.
+FROM nvidia/cuda:13.0.3-cudnn-runtime-ubuntu24.04
+COPY infer libonnxruntime_providers_cuda.so libonnxruntime_providers_shared.so /usr/local/bin/
+ENV LD_LIBRARY_PATH=/usr/local/bin
+# ONNX Runtime loads its provider libraries from the working directory; its CUDA provider needs CUDA 13.
+WORKDIR /usr/local/bin
+EXPOSE 8090
+CMD ["infer"]
