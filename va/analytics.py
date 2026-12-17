@@ -66,6 +66,9 @@ class Camera(threading.Thread):
                 continue
             self._setup(frame.shape[1], frame.shape[0])
             times: deque = deque(maxlen=30)
+            # Wall-clock time of each processed frame. fps comes from these, not from processing time: 1 / processing
+            # time is how fast the pipeline could go (36 fps on a fast GPU), not the rate the camera delivers.
+            done: deque = deque(maxlen=151)  # about 5 s: RTSP frames arrive in bursts, so 1 s windows read 33 fps on a 30 fps camera
             while ok:
                 t0 = time.perf_counter()
                 jpg = cv2.imencode(".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 85])[1].tobytes()
@@ -110,7 +113,9 @@ class Camera(threading.Thread):
                 img = self.line_ann.annotate(img, self.line)
                 self.frame = cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 75])[1].tobytes()
                 times.append(time.perf_counter() - t0)
-                self.stats.update(fps=round(len(times) / sum(times), 1), people=int((tracks.class_id == 0).sum()),
+                done.append(time.perf_counter())
+                fps = (len(done) - 1) / (done[-1] - done[0]) if len(done) > 1 and done[-1] > done[0] else 0.0
+                self.stats.update(fps=round(fps, 1), people=int((tracks.class_id == 0).sum()),
                                   vehicles=int(np.isin(tracks.class_id, [2, 3]).sum()), zones=zone_stats,
                                   latency_ms=round(1000 * times[-1], 1), model_ms=round(r["ms"]["model"], 1),
                                   frames=self.stats["frames"] + 1, tracks_total=len(self.seen),

@@ -35,7 +35,16 @@ async def run(concurrency: int, seconds: int = 20) -> dict:
             "model_ms_p50": round(statistics.median(model), 1), "streams_at_25fps": int(fps // 25)}
 
 
+def warm_up(n: int = 20) -> None:
+    """The first requests after the service starts pay for CUDA and cuDNN initialization (tens of seconds).
+    Timing them made the first row of an earlier run read 0.3 frames/s with a 31.9 s p95."""
+    with httpx.Client(timeout=120) as c:
+        for i in range(n):
+            c.post(URL, content=FRAMES[i % len(FRAMES)]).raise_for_status()
+
+
 if __name__ == "__main__":
+    warm_up()
     out = [asyncio.run(run(c)) for c in map(int, sys.argv[1:] or ["1", "4", "8", "16"])]
     Path("runs/capacity.json").write_text(json.dumps(out, indent=1))
     for r in out:

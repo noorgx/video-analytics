@@ -12,13 +12,17 @@ services:
     environment:
       MODEL: /models/yolo11s-coco.onnx
       CLASS_MAP: "0:0,1:1,2:2,5:3,7:3"   # COCO person, bicycle, car, bus, truck -> person, bicycle, car, heavy
-      SESSIONS: "2"   # measured: 4 sessions contend for one GPU, same 148 frames/s, higher latency
+      SESSIONS: "2"   # measured: 4 sessions contend for one GPU, same throughput, higher latency
+      # Pick the GPU by nvidia-smi index (or GPU UUID). PCI_BUS_ID makes CUDA count GPUs the way nvidia-smi
+      # does; without it CUDA's default order picked the slower card on a two-GPU host.
+      CUDA_DEVICE_ORDER: PCI_BUS_ID
+      CUDA_VISIBLE_DEVICES: ${INFER_GPU:-0}
     volumes: [./models:/models:ro]
     ports: ["127.0.0.1:8090:8090"]
     deploy:
       resources:
         reservations:
-          devices: [{ driver: nvidia, device_ids: ["1"], capabilities: [gpu] }]
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
     mem_limit: 3g
 
   analytics:
