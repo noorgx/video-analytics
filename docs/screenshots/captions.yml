@@ -1,0 +1,5 @@
+01-dashboard.png: "Live dashboard: two MOT16 sequences as RTSP cameras at their source rates (29.4 and 25.1 fps), model 6 ms per frame, counts, line crossings, zone dwell and a long-dwell alert"
+02-cam04-annotated.png: "cam-04 at full resolution: people, a car and bicycles tracked with ids, two zones and the counting line (in 10, out 15)"
+04-capacity.png: "Capacity on one RTX 5060 Ti: 195 frames/s at 8 clients (7 cameras at 25 fps); 16 clients only add latency"
+03-cam13-annotated.png: "cam-13, a moving camera: tracks, the crossing zone and the line count; the man at the right edge is a missed detection, in line with the 0.457 recall"
+05-tracking-eval.png: "Held-out tracking, pretrained vs fine-tuned detector: MOTA 0.398 vs 0.362, IDF1 0.490 vs 0.458, so the pretrained model ships"
